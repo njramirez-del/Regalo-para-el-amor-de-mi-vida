@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Regalito para ti 💗</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prata&display=swap" rel="stylesheet">
+  <style>
+    /* --- estilos generales --- */
+    *{box-sizing:border-box}
+    body {
+      margin: 0;
+      padding: 0;
+      background: #161F7E;
+      font-family: 'Prata', serif;
+      height: 100vh;
+      overflow: hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* --- fondo animado (GIF) y capa de oscuridad para contraste --- */
+    .bg {
+      position: fixed;
+      inset: 0;
+      background: url('fondo.gif') center/cover no-repeat;
+      z-index: -3;
+      filter: saturate(1.05);
+    }
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(22,31,126,0.55); /* oscurece para legibilidad */
+      z-index: -2;
+    }
+
+    .titulo {
+      position: absolute;
+      top: 18px;
+      width: 100%;
+      text-align: center;
+      font-size: 30px;
+      color: #E9E081; /* complementario de #161F7E */
+      font-weight: 700;
+      text-shadow: 0 4px 14px rgba(0,0,0,0.6);
+      padding: 0 10px;
+    }
+
+    /* --- contenedor del ramo --- */
+    .ramo {
+      position: relative;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .ramo img.bouquet {
+      width: 280px;
+      height: auto;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* --- carritos (con palillo visual debajo) --- */
+    .carrito {
+      position: absolute;
+      width: 124px;
+      height: 100px;
+      object-fit: contain;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      z-index: 2;
+    }
+    .carrito:hover { transform: scale(1.18); }
+
+    /* palillo simple (línea vertical bajo cada carrito) */
+    .carrito::after{
+      content: "";
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 60%;
+      width: 4px;
+      height: 140px;
+      background: linear-gradient(#8B5A2B, #5C3A21);
+      border-radius: 2px;
+      z-index: 0;
+      opacity: 0.95;
+    }
+
+    /* posiciones aproximadas alrededor del bouquet */
+    .c1 { top: -18px; left: 50%; transform: translateX(-50%); }
+    .c2 { top: 70px; right: -26px; }
+    .c3 { bottom: 70px; right: -26px; }
+    .c4 { bottom: -18px; left: 50%; transform: translateX(-50%); }
+    .c5 { bottom: 70px; left: -26px; }
+    .c6 { top: 70px; left: -26px; }
+
+    /* --- caja de mensaje --- */
+    .mensaje {
+      position: absolute;
+      bottom: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 320px;
+      max-width: 90%;
+      background: rgba(255,255,255,0.98);
+      padding: 14px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 16px;
+      display: none;
+      z-index: 4;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    .mensaje.mostrar { display:block; }
+
+    /* --- botón de reproducir música (fallback) --- */
+    .play-btn {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg,#00aaff,#3ad1ff);
+      color: #05223C;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      z-index: 6;
+    }
+
+    /* pequeñas flores decorativas alrededor (sutil) */
+    .flor {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      background: url('flor1.png') center/cover no-repeat;
+      z-index: 1;
+      opacity: 0.9;
+      animation: flotar 4s infinite ease-in-out;
+    }
+    .fl1 { top: -30px; left: -30px; }
+    .fl2 { top: -40px; right: -40px; }
+    .fl3 { bottom: -40px; left: -30px; }
+    .fl4 { bottom: -40px; right: -40px; }
+
+    @keyframes flotar {
+      0%,100%{transform: translateY(0)}
+      50%{transform: translateY(-8px)}
+    }
+
+    /* responsivo */
+    @media (max-width: 520px){
+      .ramo{ width: 320px; height:320px; }
+      .ramo img.bouquet { width:220px; }
+      .carrito::after{ height:100px; }
+      .carrito{ width:65px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- fondo animado -->
+  <div class="bg" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <h1 class="titulo" id="titulo">💙 Siempre serás mi número 1... Hoy y siempre mi amor 💙</h1>
+
+  <div class="ramo" id="ramo" title="Haz clic para activar la música">
+    <!-- bouquet central -->
+    <img src="flor.png" alt="Bouquet" class="bouquet">
+
+    <!-- carritos alrededor (pon tus imágenes aquí) -->
+    <img src="carrito1.png" alt="Carrito 1" class="carrito c1">
+    <img src="carrito2.png" alt="Carrito 2" class="carrito c2">
+    <img src="carrito3.png" alt="Carrito 3" class="carrito c3">
+    <img src="carrito4.png" alt="Carrito 4" class="carrito c4">
+    <img src="carrito5.png" alt="Carrito 5" class="carrito c5">
+    <img src="carrito6.png" alt="Carrito 6" class="carrito c6">
+
+    <!-- flores decorativas -->
+    <div class="flor fl1" aria-hidden="true"></div>
+    <div class="flor fl2" aria-hidden="true"></div>
+    <div class="flor fl3" aria-hidden="true"></div>
+    <div class="flor fl4" aria-hidden="true"></div>
+
+    <!-- mensaje que aparece al hacer click en cada carrito -->
+    <div class="mensaje" id="mensaje"></div>
+  </div>
+
+  <!-- audio (sin autoplay) -->
+  <audio id="musica" loop>
+    <source src="tucancion.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- botón visible si el navegador bloquea la reproducción -->
+  <button id="playBtn" class="play-btn">▶️ Reproducir música</button>
+
+  <script>
+    const ramo = document.getElementById('ramo');
+    const carritos = document.querySelectorAll('.carrito');
+    const mensaje = document.getElementById('mensaje');
+    const musica = document.getElementById('musica');
+    const playBtn = document.getElementById('playBtn');
+
+    const frases = [
+      "Tu ganaste la carrera a mi corazón 💙🚗",
+      "Te quiero tanto que aprendí a amarte desde lejos mientras mis manos ansían tocarte🔥",
+      "En tu pista quiero estar siempre, incluso si los frenos no funcionan y me llevan a mi final🏎️",
+      "Gracias por hacerme feliz... Por darme la dicha que en mi existencia no conocía💕",
+      "Eres el anhelo que espero pueda sostener un día en mis brazos como si fuera mi mundo🌎",
+      "Contigo la vida es una carrera que vale la pena correr 🏁"
+    ];
+
+    // 1) Intentar reproducir música al primer click en la página (cualquier click)
+    function intentarReproducir(){
+      musica.play().then(() => {
+        // si se reproduce, ocultamos el botón
+        playBtn.style.display = 'none';
+      }).catch(err => {
+        // si el navegador bloquea, dejamos el botón visible para que el usuario lo pulse
+        playBtn.style.display = 'block';
+      });
+    }
+    // escucha solo la primera interacción del usuario
+    document.addEventListener('click', intentarReproducir, { once: true });
+
+    // 2) botón visible por si el autoplay fue bloqueado
+    playBtn.addEventListener('click', () => {
+      musica.play().then(()=> playBtn.style.display='none').catch(()=> alert('No se pudo reproducir la música.'));
+    });
+
+    // 3) mostrar frases al hacer clic en los carritos (evita propagación para no activar el intentoReproducir de nuevo)
+    carritos.forEach((carrito, i) => {
+      carrito.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mensaje.textContent = frases[i] || '';
+        mensaje.classList.add('mostrar');
+        setTimeout(()=> mensaje.classList.remove('mostrar'), 3000);
+      });
+    });
+  </script>
+</body>
+</html>
+
